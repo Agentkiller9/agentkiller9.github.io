@@ -137,13 +137,46 @@
                     <i class="fas fa-paper-plane text-lg" aria-hidden="true"></i>
                     <span>Contact</span>
                 </a>
-                <button type="button" id="download-cv" class="btn-solid card-glow flex items-center space-x-2 px-6 py-3 rounded-full font-semibold transition shadow-lg" aria-label="Download CV as PDF (opens print dialog)">
+                <button type="button" id="download-cv" class="btn-solid card-glow flex items-center space-x-2 px-6 py-3 rounded-full font-semibold transition shadow-lg" aria-label="Download CV" aria-haspopup="dialog">
                     <i class="fas fa-file-arrow-down text-lg" aria-hidden="true"></i>
                     <span>Download CV</span>
                 </button>
             </div>
         </div>
     </header>
+
+    <!-- CV Download Modal -->
+    <div id="cv-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" aria-hidden="true">
+        <div id="cv-modal-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative bg-card rounded-xl shadow-2xl max-w-md w-full p-6 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+            <button type="button" id="cv-modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-accent transition" aria-label="Close">
+                <i class="fas fa-xmark text-xl" aria-hidden="true"></i>
+            </button>
+            <h3 id="cv-modal-title" class="text-xl font-bold text-white mb-1"><span class="text-accent font-mono">$</span> Download CV</h3>
+            <p class="text-sm text-gray-400 mb-6">Select a region and role to get the most relevant version.</p>
+
+            <div class="mb-5">
+                <p class="text-xs uppercase tracking-wider text-gray-500 font-mono mb-2">Region</p>
+                <div class="grid grid-cols-2 gap-3" id="cv-region-group" role="radiogroup" aria-label="Region">
+                    <button type="button" class="cv-option-btn" data-region="saudi" role="radio" aria-checked="false">Saudi Arabia</button>
+                    <button type="button" class="cv-option-btn" data-region="malaysia" role="radio" aria-checked="false">Malaysia</button>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <p class="text-xs uppercase tracking-wider text-gray-500 font-mono mb-2">Role</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="cv-role-group" role="radiogroup" aria-label="Role">
+                    <button type="button" class="cv-option-btn" data-role="pentest" role="radio" aria-checked="false">Pentester / Red Team</button>
+                    <button type="button" class="cv-option-btn" data-role="soc" role="radio" aria-checked="false">SOC / DFIR</button>
+                </div>
+            </div>
+
+            <button type="button" id="cv-confirm-download" class="btn-solid card-glow w-full flex items-center justify-center space-x-2 px-6 py-3 rounded-full font-semibold transition shadow-lg" disabled>
+                <i class="fas fa-file-arrow-down text-lg" aria-hidden="true"></i>
+                <span>Download</span>
+            </button>
+        </div>
+    </div>
 
     <main class="container mx-auto px-4 sm:px-8 py-16 z-10 relative">
 
@@ -505,10 +538,75 @@
                 });
             }
 
-            // Download CV — opens print dialog (browser handles Save as PDF)
+            // Download CV — region/role picker modal
+            const cvFiles = {
+                saudi: {
+                    pentest: 'cv/Mugtaba_Shakieldin_CV_Saudi_PenetrationTester.pdf',
+                    soc: 'cv/Mugtaba_Shakieldin_CV_Saudi_SOC_DFIR.pdf'
+                },
+                malaysia: {
+                    pentest: 'cv/Mugtaba_Shakieldin_CV_Malaysia_PenetrationTester.pdf',
+                    soc: 'cv/Mugtaba_Shakieldin_CV_Malaysia_SOC_DFIR.pdf'
+                }
+            };
+            let cvRegion = null;
+            let cvRole = null;
+
             const cvBtn = document.getElementById('download-cv');
-            if (cvBtn) {
-                cvBtn.addEventListener('click', () => window.print());
+            const cvModal = document.getElementById('cv-modal');
+            const cvModalClose = document.getElementById('cv-modal-close');
+            const cvModalBackdrop = document.getElementById('cv-modal-backdrop');
+            const cvConfirmBtn = document.getElementById('cv-confirm-download');
+            const cvRegionBtns = document.querySelectorAll('#cv-region-group .cv-option-btn');
+            const cvRoleBtns = document.querySelectorAll('#cv-role-group .cv-option-btn');
+
+            function openCvModal() {
+                cvModal.classList.remove('hidden');
+                cvModal.classList.add('flex');
+                cvModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeCvModal() {
+                cvModal.classList.add('hidden');
+                cvModal.classList.remove('flex');
+                cvModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+            function selectOption(group, btn, onSelect) {
+                group.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-checked', 'false'); });
+                btn.classList.add('selected');
+                btn.setAttribute('aria-checked', 'true');
+                onSelect(btn);
+            }
+
+            if (cvBtn && cvModal) {
+                cvBtn.addEventListener('click', openCvModal);
+                cvModalClose.addEventListener('click', closeCvModal);
+                cvModalBackdrop.addEventListener('click', closeCvModal);
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !cvModal.classList.contains('hidden')) closeCvModal();
+                });
+
+                cvRegionBtns.forEach(btn => btn.addEventListener('click', () => {
+                    selectOption(cvRegionBtns, btn, (b) => { cvRegion = b.dataset.region; });
+                    cvConfirmBtn.disabled = !(cvRegion && cvRole);
+                }));
+                cvRoleBtns.forEach(btn => btn.addEventListener('click', () => {
+                    selectOption(cvRoleBtns, btn, (b) => { cvRole = b.dataset.role; });
+                    cvConfirmBtn.disabled = !(cvRegion && cvRole);
+                }));
+
+                cvConfirmBtn.addEventListener('click', () => {
+                    if (!cvRegion || !cvRole) return;
+                    const url = cvFiles[cvRegion][cvRole];
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = url.split('/').pop();
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    closeCvModal();
+                });
             }
         });
     </script>
