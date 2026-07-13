@@ -6,7 +6,7 @@
     <title>Mugtaba Shaikeldin | Cybersecurity Specialist · Pentester · DFIR Practitioner</title>
 
     <!-- SEO -->
-    <meta name="description" content="Mugtaba Shaikeldin — final-year cybersecurity student at APU. Penetration tester and DFIR practitioner. eJPTv2 / ICCA certified. Building DFIR tooling (Jinsoku), vulnerable AD labs, and CTF challenges.">
+    <meta name="description" content="Mugtaba Shaikeldin — final-year cybersecurity student at APU. Penetration tester and DFIR practitioner. eJPTv2 / ICCA certified. Explore the interactive terminal portfolio: DFIR tooling (Jinsoku), vulnerable AD labs, and CTF challenges.">
     <meta name="author" content="Mugtaba Shaikeldin">
     <meta name="keywords" content="Mugtaba Shaikeldin, Cybersecurity, Penetration Testing, DFIR, Red Team, Active Directory, eJPTv2, HTB CPTS, APU, Jinsoku, Hayabusa, Chainsaw">
     <link rel="canonical" href="https://agentkiller9.github.io/">
@@ -30,7 +30,6 @@
     <meta name="twitter:image" content="https://agentkiller9.github.io/og-image.svg">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -71,12 +70,15 @@
         </div>
     </div>
 
+    <!-- Boot sequence overlay (populated by cyber.js, first visit per session) -->
+    <div id="boot-screen" aria-hidden="true"></div>
+
     <!-- Availability banner -->
     <div class="status-bar" role="status" aria-label="Availability status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span class="text-white"><strong>Available from Aug 2026</strong></span>
+        <span class="text-white font-mono text-xs sm:text-sm"><strong>[STATUS: SEEKING_ENGAGEMENT]</strong></span>
         <span class="text-gray-500 mx-2" aria-hidden="true">·</span>
-        <span class="text-gray-300">Open to graduate roles in <span class="text-accent font-mono">Penetration Testing</span> · <span class="text-accent font-mono">DFIR</span> · <span class="text-accent font-mono">SOC</span> · <span class="text-accent font-mono">Red Team</span></span>
+        <span class="text-gray-300">Available from <strong class="text-white">Aug 2026</strong> — graduate roles in <span class="text-accent font-mono">Pentest</span> · <span class="text-accent font-mono">DFIR</span> · <span class="text-accent font-mono">SOC</span> · <span class="text-accent font-mono">Red Team</span></span>
     </div>
 
     <!-- Navigation Bar -->
@@ -84,13 +86,16 @@
         <div class="container mx-auto px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center">
-                    <a class="text-accent font-bold text-xl font-mono" href="index.html">~/mugtaba</a>
+                    <a class="text-accent font-bold text-xl font-mono" href="index.html">~/mugtaba<span class="typing-cursor-sm" aria-hidden="true"></span></a>
                 </div>
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden md:flex items-center space-x-6">
                     <a href="index.html" class="text-white hover:text-accent transition">Portfolio</a>
                     <a href="projects.html" class="text-white hover:text-accent transition">Projects</a>
                     <a href="blog.html" class="text-white hover:text-accent transition">Blog</a>
                     <a href="contact.html" class="text-white hover:text-accent transition">Contact</a>
+                    <button id="cmdk-nav-btn" type="button" class="inline-flex items-center gap-2 font-mono text-xs text-gray-400 border border-gray-700 rounded px-2.5 py-1.5 hover:border-accent hover:text-accent transition" aria-label="Open command palette">
+                        <i class="fas fa-terminal text-[10px]" aria-hidden="true"></i> ctrl K
+                    </button>
                 </div>
                 <div class="md:hidden flex items-center">
                     <button id="mobile-menu-button" class="text-white hover:text-accent focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
@@ -107,43 +112,65 @@
         </div>
     </nav>
 
-    <!-- Particles background -->
-    <div id="tsparticles" aria-hidden="true"></div>
+    <!-- Hero: terminal session -->
+    <header class="hero-shell header-animated-gradient relative min-h-[72vh] flex items-center justify-center py-14 px-4 border-b border-gray-700/50 overflow-hidden">
+        <div class="hero-term w-full max-w-4xl mx-auto text-left z-10">
+            <div class="term-bar">
+                <span class="term-dot red" aria-hidden="true"></span>
+                <span class="term-dot yellow" aria-hidden="true"></span>
+                <span class="term-dot green" aria-hidden="true"></span>
+                <span class="term-title">visitor@mugtaba.sec — zsh — 120×34</span>
+                <span class="term-secure"><i class="fas fa-lock" aria-hidden="true"></i> TLS 1.3</span>
+            </div>
+            <div class="term-body">
+                <p class="term-line mb-2"><span class="t-prompt">visitor@mugtaba.sec:~$</span> <span class="t-cmd">whoami</span></p>
+                <h1 id="typewriter-title" class="glitch text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase" data-text="Mugtaba Shaikeldin">Mugtaba Shaikeldin</h1>
 
-    <!-- Header & Hero -->
-    <header class="header-animated-gradient relative min-h-[65vh] flex items-center justify-center text-center py-20 border-b border-gray-700/50 shadow-xl overflow-hidden">
-        <div class="container mx-auto px-8 z-10">
-            <p class="terminal-prompt mb-3">whoami</p>
-            <h1 id="typewriter-title" class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white leading-tight tracking-tight" style="min-height: 80px;">
-                <!-- Populated by JS -->
-            </h1>
-            <p id="subtitle" class="text-xl sm:text-2xl md:text-3xl text-accent mt-4 font-medium font-mono" style="opacity:0;">
-                Cybersecurity Specialist · Penetration Tester · DFIR Practitioner
-            </p>
-            <p id="hero-p" class="text-gray-400 mt-5 max-w-2xl mx-auto text-base sm:text-lg" style="opacity:0;">
-                Final-year cybersecurity student at APU. I love breaking into Active Directory, hunting threats through Windows event logs, and turning what I learn into tools, labs and CTF challenges for the next person to break.
-            </p>
+                <p class="term-line mt-6 mb-1"><span class="t-prompt">visitor@mugtaba.sec:~$</span> <span class="t-cmd">./current_roles --live</span></p>
+                <p id="subtitle" class="text-lg sm:text-xl md:text-2xl text-accent font-medium font-mono">
+                    <span id="role-cycler">Penetration Tester</span><span class="typing-cursor-sm" aria-hidden="true"></span>
+                </p>
 
-            <div id="connect-buttons" class="mt-10 flex flex-wrap gap-4 justify-center" style="opacity:0;">
-                <a href="https://www.linkedin.com/in/mugtaba-shaikeldin/" target="_blank" rel="noopener" class="card-glow flex items-center space-x-2 px-6 py-3 bg-red-600 rounded-full text-white font-medium hover:bg-red-700 transition shadow-lg">
-                    <i class="fab fa-linkedin text-lg" aria-hidden="true"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/Agentkiller9" target="_blank" rel="noopener" class="card-glow flex items-center space-x-2 px-6 py-3 bg-gray-700 rounded-full text-white font-medium hover:bg-gray-600 transition shadow-lg">
-                    <i class="fab fa-github text-lg" aria-hidden="true"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="contact.html" class="btn-hollow flex items-center space-x-2 px-6 py-3 rounded-full font-medium shadow-lg">
-                    <i class="fas fa-paper-plane text-lg" aria-hidden="true"></i>
-                    <span>Contact</span>
-                </a>
-                <button type="button" id="download-cv" class="btn-solid card-glow flex items-center space-x-2 px-6 py-3 rounded-full font-semibold transition shadow-lg" aria-label="Download CV" aria-haspopup="dialog">
-                    <i class="fas fa-file-arrow-down text-lg" aria-hidden="true"></i>
-                    <span>Download CV</span>
-                </button>
+                <p class="term-line mt-6 mb-1"><span class="t-prompt">visitor@mugtaba.sec:~$</span> <span class="t-cmd">cat mission.txt</span></p>
+                <p id="hero-p" class="text-gray-300 max-w-2xl text-sm sm:text-base leading-relaxed">
+                    Final-year cybersecurity student at APU. I break into Active Directory, hunt threats through
+                    Windows event logs, and turn what I learn into tools, labs and CTF challenges for the next person to break.
+                </p>
+
+                <div class="hero-chips mt-6 flex flex-wrap gap-2" aria-label="Credentials at a glance">
+                    <span class="chip chip-ok"><i class="fas fa-check" aria-hidden="true"></i> eJPTv2</span>
+                    <span class="chip chip-ok"><i class="fas fa-check" aria-hidden="true"></i> ICCA</span>
+                    <span class="chip chip-load"><i class="fas fa-spinner" aria-hidden="true"></i> CPTS → 2026</span>
+                    <span class="chip chip-crit"><i class="fas fa-crown" aria-hidden="true"></i> DA on prod AD</span>
+                    <span class="chip"><i class="fas fa-cube" aria-hidden="true"></i> HTB · THM active</span>
+                </div>
+
+                <div id="connect-buttons" class="mt-8 flex flex-wrap gap-3">
+                    <button type="button" id="download-cv" class="btn-solid card-glow flex items-center space-x-2 px-6 py-3 rounded-md font-semibold transition shadow-lg" aria-label="Download CV" aria-haspopup="dialog">
+                        <i class="fas fa-file-arrow-down text-lg" aria-hidden="true"></i>
+                        <span>Download CV</span>
+                    </button>
+                    <a href="contact.html" class="btn-hollow flex items-center space-x-2 px-6 py-3 rounded-md font-medium shadow-lg">
+                        <i class="fas fa-paper-plane text-lg" aria-hidden="true"></i>
+                        <span>Contact</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mugtaba-shaikeldin/" target="_blank" rel="noopener" class="card-glow flex items-center space-x-2 px-6 py-3 bg-gray-800 border border-gray-700 rounded-md text-white font-medium hover:border-accent transition shadow-lg">
+                        <i class="fab fa-linkedin text-lg text-accent" aria-hidden="true"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/Agentkiller9" target="_blank" rel="noopener" class="card-glow flex items-center space-x-2 px-6 py-3 bg-gray-800 border border-gray-700 rounded-md text-white font-medium hover:border-accent transition shadow-lg">
+                        <i class="fab fa-github text-lg text-accent" aria-hidden="true"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <p class="term-line mt-6 text-xs"><span class="t-dim">hint: press</span> <span class="t-red font-bold">ctrl K</span> <span class="t-dim">to open the command palette, or scroll to the live terminal and type</span> <span class="t-red font-bold">help</span></p>
             </div>
         </div>
     </header>
+
+    <!-- Live intel ticker -->
+    <div id="intel-ticker" class="intel-ticker" aria-label="Career highlights ticker"></div>
 
     <!-- CV Download Modal -->
     <div id="cv-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" aria-hidden="true">
@@ -182,7 +209,11 @@
 
         <!-- About -->
         <section id="about" class="reveal mb-16 p-6 sm:p-8 bg-card rounded-xl shadow-2xl border-l-4 border-accent" aria-labelledby="about-heading">
-            <h2 id="about-heading" class="text-3xl font-bold text-accent mb-6 border-b border-gray-700 pb-3"><span class="font-mono">$</span> About</h2>
+            <h2 id="about-heading" class="sec-title text-3xl font-bold text-accent mb-6 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">cat about.md</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">About</span>
+            </h2>
             <div class="md:grid md:grid-cols-3 gap-10">
                 <div class="md:col-span-2 space-y-4 text-base sm:text-lg text-gray-300">
                     <p>I'm a final-year <strong class="text-white">BSc (Hons) Computer Science in Cybersecurity</strong> student at <strong class="text-white">Asia Pacific University (APU) / De Montfort University (DMU)</strong>, currently serving as <strong class="text-accent">Head of the SecOps Functional Unit</strong> where I lead internal penetration tests on web applications and Active Directory, mentor security interns, and oversee the full assessment lifecycle.</p>
@@ -219,21 +250,58 @@
                         </div>
                         <iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=3100967" class="thm-badge-iframe" style="border:none;" title="TryHackMe Badge" loading="lazy"></iframe>
                     </div>
+                    <div class="objective-card">
+                        <p class="text-gray-400 font-mono text-xs uppercase tracking-wider">Current objective</p>
+                        <p class="text-white font-semibold mt-1">HTB CPTS <span class="text-gray-400 font-normal text-sm">· certification run</span></p>
+                        <div class="scan-bar" aria-hidden="true"></div>
+                        <p class="font-mono text-xs text-gray-500 mt-2">status: <span class="t-load">IN_PROGRESS</span> · eta 2026</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills -->
+        <!-- Skills / Arsenal -->
         <section id="skills" class="reveal mb-16" aria-labelledby="skills-heading">
-            <h2 id="skills-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Skills</h2>
+            <h2 id="skills-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">ls /opt/arsenal --modules</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Skills</span>
+            </h2>
             <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Populated by JS -->
             </div>
         </section>
 
+        <!-- Live terminal -->
+        <section id="terminal-section" class="reveal mb-16" aria-labelledby="terminal-heading">
+            <h2 id="terminal-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">ssh visitor@mugtaba.sec</span><span class="sec-caret" aria-hidden="true"></span>
+            </h2>
+            <div class="hero-term" id="live-term">
+                <div class="term-bar">
+                    <span class="term-dot red" aria-hidden="true"></span>
+                    <span class="term-dot yellow" aria-hidden="true"></span>
+                    <span class="term-dot green" aria-hidden="true"></span>
+                    <span class="term-title">interactive session — type help</span>
+                    <span class="term-secure"><i class="fas fa-shield-halved" aria-hidden="true"></i> sandboxed</span>
+                </div>
+                <div class="term-body term-scroll" id="term-output" aria-live="polite"></div>
+                <div class="term-input-row">
+                    <span class="t-prompt">visitor@mugtaba.sec:~$</span>
+                    <input type="text" id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" placeholder="type help">
+                </div>
+            </div>
+            <p class="term-hint mt-3">recruiter shortcuts: <span class="t-red">sudo hire-me</span> · <span class="t-red">cv</span> · <span class="t-red">nmap</span> · <span class="t-red">cat flag.txt</span> — tab completes, ↑ recalls history</p>
+        </section>
+
         <!-- Experience -->
         <section id="experience" class="reveal mb-16" aria-labelledby="experience-heading">
-            <h2 id="experience-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Experience</h2>
+            <h2 id="experience-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">history --timeline</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Experience</span>
+            </h2>
             <div class="timeline">
 
                 <div class="timeline-item">
@@ -305,7 +373,11 @@
 
         <!-- Certifications -->
         <section id="certifications" class="reveal mb-16" aria-labelledby="certs-heading">
-            <h2 id="certs-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Certifications</h2>
+            <h2 id="certs-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">ls certs/ --verify</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Certifications</span>
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
                 <div class="cert-card card-glow">
@@ -351,9 +423,13 @@
             </div>
         </section>
 
-        <!-- Highlights / Community -->
+        <!-- Case studies & wins -->
         <section id="highlights" class="reveal mb-16" aria-labelledby="highlights-heading">
-            <h2 id="highlights-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Highlights</h2>
+            <h2 id="highlights-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">grep -rn "impact" ./field-notes</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Highlights</span>
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <a href="case-study-domain-admin.html" class="block p-5 bg-card rounded-lg card-glow group">
                     <div class="flex items-start justify-between">
@@ -386,7 +462,11 @@
 
         <!-- Workshops & Speaking -->
         <section id="workshops" class="reveal mb-16" aria-labelledby="workshops-heading">
-            <h2 id="workshops-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Workshops & Speaking</h2>
+            <h2 id="workshops-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">./deliver --workshops</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Workshops & Speaking</span>
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                 <div class="workshop-card p-6 bg-card rounded-lg card-glow">
@@ -416,12 +496,16 @@
 
         <!-- Latest Projects -->
         <section id="projects-preview" class="reveal mb-16" aria-labelledby="projects-heading">
-            <h2 id="projects-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Featured Projects</h2>
+            <h2 id="projects-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">git log --oneline --featured</span><span class="sec-caret" aria-hidden="true"></span>
+                <span class="sec-print print-only">Featured Projects</span>
+            </h2>
             <div id="projects-preview-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Populated by JS -->
             </div>
             <div class="text-center mt-8">
-                <a href="projects.html" class="btn-hollow font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 inline-block">
+                <a href="projects.html" class="btn-hollow font-bold py-3 px-8 rounded-md shadow-lg transition duration-300 inline-block">
                     View All Projects <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
                 </a>
             </div>
@@ -429,21 +513,46 @@
 
         <!-- Latest Blog Posts -->
         <section id="blog-preview" class="reveal mb-16" aria-labelledby="blog-heading">
-            <h2 id="blog-heading" class="text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3"><span class="font-mono">$</span> Latest Blog Posts</h2>
+            <h2 id="blog-heading" class="sec-title text-3xl font-bold text-accent mb-8 border-b border-gray-700 pb-3">
+                <span class="sec-user">mugtaba@sec</span><span class="sec-sep">:~$</span>
+                <span class="sec-cmd">tail -f blog/feed.log</span><span class="sec-caret" aria-hidden="true"></span>
+            </h2>
             <div id="blog-preview-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Populated by JS -->
             </div>
             <div class="text-center mt-8">
-                <a href="blog.html" class="btn-hollow font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 inline-block">
+                <a href="blog.html" class="btn-hollow font-bold py-3 px-8 rounded-md shadow-lg transition duration-300 inline-block">
                     View All Posts <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
                 </a>
             </div>
         </section>
 
+        <!-- Hire CTA -->
+        <section id="hire" class="reveal mb-8" aria-labelledby="hire-heading">
+            <div class="hire-panel">
+                <p class="hire-cmd mb-3">$ ./initiate_hire.sh --candidate mugtaba --clearance recruiter</p>
+                <h2 id="hire-heading" class="text-3xl sm:text-4xl font-extrabold text-white">Let's put this skill set <span class="text-accent">on your payroll.</span></h2>
+                <p class="text-gray-300 mt-4 max-w-2xl mx-auto">Graduating <strong class="text-white">Aug 2026</strong> · open to graduate roles in <strong class="text-white">Malaysia &amp; Saudi Arabia</strong> · Pentest / Red Team · SOC / DFIR. Already leading pentests, catching real breaches, and shipping production security tooling.</p>
+                <div class="mt-8 flex flex-wrap gap-3 justify-center relative z-10">
+                    <a href="mailto:mugtaba.shaikeldin@outlook.com?subject=Opportunity%20for%20Mugtaba" class="btn-solid card-glow flex items-center space-x-2 px-7 py-3 rounded-md font-semibold shadow-lg">
+                        <i class="fas fa-envelope" aria-hidden="true"></i><span>Email Me</span>
+                    </a>
+                    <button type="button" class="js-open-cv btn-hollow flex items-center space-x-2 px-7 py-3 rounded-md font-semibold shadow-lg" aria-haspopup="dialog">
+                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i><span>Download CV</span>
+                    </button>
+                    <a href="https://www.linkedin.com/in/mugtaba-shaikeldin/" target="_blank" rel="noopener" class="card-glow flex items-center space-x-2 px-7 py-3 bg-gray-800 border border-gray-700 rounded-md text-white font-medium hover:border-accent transition shadow-lg">
+                        <i class="fab fa-linkedin text-accent" aria-hidden="true"></i><span>LinkedIn</span>
+                    </a>
+                </div>
+                <p class="hire-meta mt-6">response time &lt; 24h · references on request · flag holders get priority replies ;)</p>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="text-center py-8 border-t border-gray-800/50">
-        <p class="text-gray-500 text-sm">&copy; 2026 Mugtaba Shaikeldin · Built with HTML, Tailwind, tsparticles & anime.js</p>
+    <footer class="text-center py-8 border-t border-gray-800/50 relative z-10">
+        <p id="last-login" class="font-mono text-xs text-gray-600 mb-2 px-4"></p>
+        <p class="text-gray-500 text-sm">&copy; 2026 Mugtaba Shaikeldin · <span class="font-mono text-xs">uptime 99.99% · zero unauthorised access · monitored by Jinsoku</span></p>
     </footer>
 
     <button id="to-top-button" title="Back to top" aria-label="Back to top"
@@ -453,69 +562,9 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/cyber.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            // tsParticles background (skip if reduced motion)
-            if (!reduceMotion) {
-                tsParticles.load("tsparticles", {
-                    fpsLimit: 60,
-                    interactivity: {
-                        events: {
-                            onHover: { enable: true, mode: "grab" },
-                            onClick: { enable: true, mode: "push" },
-                            resize: true
-                        },
-                        modes: {
-                            grab: { distance: 140, links: { opacity: 0.8, color: "#FF2A2A" } },
-                            push: { quantity: 2 }
-                        }
-                    },
-                    particles: {
-                        color: { value: "#FF2A2A" },
-                        links: { color: "#FF2A2A", distance: 150, enable: true, opacity: 0.3, width: 1 },
-                        collisions: { enable: true },
-                        move: { direction: "none", enable: true, outModes: "bounce", random: false, speed: 0.5, straight: false },
-                        number: { density: { enable: true, area: 800 }, value: 60 },
-                        opacity: { value: 0.3 },
-                        shape: { type: "circle" },
-                        size: { value: { min: 1, max: 3 } }
-                    },
-                    detectRetina: true
-                });
-            }
-
-            // Typewriter effect for the hero title
-            const titleElement = document.getElementById('typewriter-title');
-            const mainTitle = "Mugtaba Shaikeldin";
-            let i = 0;
-            titleElement.innerHTML = '<span class="typing-cursor" aria-hidden="true"></span>';
-
-            function revealHeroExtras() {
-                ['subtitle', 'hero-p', 'connect-buttons'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.opacity = '1';
-                });
-            }
-
-            if (reduceMotion) {
-                titleElement.innerHTML = mainTitle;
-                revealHeroExtras();
-            } else {
-                function typeWriter() {
-                    if (i < mainTitle.length) {
-                        titleElement.innerHTML = mainTitle.substring(0, i + 1) + '<span class="typing-cursor" aria-hidden="true"></span>';
-                        i++;
-                        setTimeout(typeWriter, 100);
-                    } else {
-                        titleElement.innerHTML = mainTitle;
-                        revealHeroExtras();
-                    }
-                }
-                setTimeout(typeWriter, 500);
-            }
 
             // Scroll-in fade animation
             const revealElements = document.querySelectorAll('.reveal');
@@ -581,6 +630,7 @@
 
             if (cvBtn && cvModal) {
                 cvBtn.addEventListener('click', openCvModal);
+                document.querySelectorAll('.js-open-cv').forEach(b => b.addEventListener('click', openCvModal));
                 cvModalClose.addEventListener('click', closeCvModal);
                 cvModalBackdrop.addEventListener('click', closeCvModal);
                 document.addEventListener('keydown', (e) => {

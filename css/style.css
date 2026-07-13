@@ -494,6 +494,463 @@ nav, header, main, footer { position: relative; z-index: 2; }
 .workshop-card { border-left: 3px solid var(--accent); }
 
 /* ============================================================
+   MATRIX RAIN CANVAS
+   ============================================================ */
+#matrix-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    box-shadow: 0 0 8px rgba(255, 42, 42, 0.8);
+    z-index: 300;
+    pointer-events: none;
+}
+
+/* ============================================================
+   BOOT SEQUENCE OVERLAY
+   ============================================================ */
+#boot-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: #050507;
+    cursor: pointer;
+    padding: 12vh 8vw;
+    font-family: var(--mono);
+    font-size: clamp(0.7rem, 2vw, 0.95rem);
+}
+#boot-screen.active { display: block; }
+#boot-screen.boot-out { opacity: 0; transition: opacity 0.4s ease; }
+.boot-line { color: #d1d5db; margin-bottom: 0.35rem; animation: bootIn 0.15s ease; }
+.b-ok { color: #4ade80; }
+.b-warn { color: #facc15; }
+.boot-skip {
+    position: absolute;
+    bottom: 2rem;
+    left: 8vw;
+    color: #4b5563;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+@keyframes bootIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ============================================================
+   TERMINAL WINDOW (hero + live terminal)
+   ============================================================ */
+.hero-term {
+    background: rgba(8, 8, 11, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 42, 42, 0.07);
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: rgba(20, 20, 24, 0.95);
+    border-bottom: 1px solid rgba(255, 42, 42, 0.18);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+.term-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.term-dot.red { background: #ff5f57; }
+.term-dot.yellow { background: #febc2e; }
+.term-dot.green { background: #28c840; }
+.term-title { margin-left: 0.75rem; letter-spacing: 0.03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.term-secure { margin-left: auto; color: #4ade80; font-size: 0.68rem; white-space: nowrap; }
+.term-body { padding: 1.5rem 1.75rem 2rem; }
+@media (max-width: 640px) { .term-body { padding: 1.1rem 1rem 1.4rem; } }
+
+.t-prompt { font-family: var(--mono); color: #4ade80; font-size: 0.85em; }
+.t-cmd { font-family: var(--mono); color: #e5e7eb; }
+.term-line { font-family: var(--mono); font-size: 0.85rem; color: #9ca3af; }
+
+.typing-cursor-sm {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    animation: blink 1s infinite;
+}
+
+/* Hero cert chips */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid rgba(156, 163, 175, 0.3);
+    color: #9ca3af;
+    background: rgba(255, 255, 255, 0.02);
+    letter-spacing: 0.02em;
+}
+.chip-ok { color: #4ade80; border-color: rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.06); }
+.chip-load { color: #facc15; border-color: rgba(250, 204, 21, 0.35); background: rgba(250, 204, 21, 0.06); }
+.chip-crit { color: var(--accent); border-color: var(--border-strong); background: var(--accent-soft); }
+
+/* ============================================================
+   GLITCH NAME
+   ============================================================ */
+.glitch {
+    position: relative;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+}
+.glitch::before {
+    color: var(--accent);
+    animation: glitch-a 3.4s infinite steps(1);
+    clip-path: inset(0 0 62% 0);
+}
+.glitch::after {
+    color: #ffb4b4;
+    animation: glitch-b 2.9s infinite steps(1);
+    clip-path: inset(64% 0 0 0);
+}
+@keyframes glitch-a {
+    0%, 91%, 100% { transform: none; opacity: 0; }
+    92% { transform: translate(-3px, -2px); opacity: 0.8; }
+    94% { transform: translate(3px, 1px); opacity: 0.6; }
+    96% { transform: translate(-2px, 2px); opacity: 0.8; }
+    98% { transform: none; opacity: 0; }
+}
+@keyframes glitch-b {
+    0%, 88%, 100% { transform: none; opacity: 0; }
+    89% { transform: translate(3px, 2px); opacity: 0.7; }
+    92% { transform: translate(-3px, -1px); opacity: 0.5; }
+    95% { transform: translate(2px, -2px); opacity: 0.7; }
+    97% { transform: none; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glitch::before, .glitch::after { display: none; }
+}
+
+/* ============================================================
+   INTEL TICKER
+   ============================================================ */
+.intel-ticker {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 2, 2, 0.85);
+}
+.ticker-track {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    padding: 0.55rem 0;
+    animation: tickerScroll 55s linear infinite;
+}
+.intel-ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track.no-anim { animation: none; flex-wrap: wrap; width: 100%; padding: 0.55rem 1rem; gap: 1rem; }
+.tk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+.tk-label { font-weight: 700; letter-spacing: 0.05em; }
+.tk-crit { color: var(--accent); text-shadow: 0 0 8px rgba(255, 42, 42, 0.5); }
+.tk-ok { color: #4ade80; }
+.tk-load { color: #facc15; }
+.tk-info { color: #60a5fa; }
+@keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SECTION HEADERS (terminal command style)
+   ============================================================ */
+.sec-title {
+    font-family: var(--mono);
+    font-size: 1.15rem !important;
+    font-weight: 500 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.sec-user { color: #4ade80; }
+.sec-sep { color: #6b7280; margin-left: -0.5rem; }
+.sec-cmd { color: #fff; }
+.sec-caret {
+    display: inline-block;
+    width: 9px;
+    height: 1.05em;
+    background: var(--accent);
+    animation: blink 1.1s infinite;
+    align-self: center;
+}
+.sec-print { display: none; }
+
+/* ============================================================
+   LIVE TERMINAL SECTION
+   ============================================================ */
+.term-scroll {
+    max-height: 420px;
+    min-height: 260px;
+    overflow-y: auto;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+.term-o { color: #d1d5db; word-break: break-word; animation: bootIn 0.12s ease; }
+.term-o.term-pre { white-space: pre; overflow-x: auto; }
+.t-red { color: var(--accent); }
+.t-ok { color: #4ade80; }
+.t-warn { color: #facc15; }
+.t-dim { color: #6b7280; }
+.t-white { color: #fff; font-weight: 600; }
+.t-load { color: #facc15; }
+.term-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.term-link:hover { color: #fff; }
+.term-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.75rem 1rem;
+    border-top: 1px dashed rgba(255, 42, 42, 0.18);
+}
+@media (max-width: 640px) { .term-input-row { padding: 0.7rem 1rem 0.9rem; } }
+#term-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    caret-color: var(--accent);
+}
+#term-input:focus-visible { outline: none; }
+.term-hint { font-family: var(--mono); font-size: 0.72rem; color: #6b7280; }
+.term-hint .t-red { cursor: default; }
+
+/* ============================================================
+   CURRENT OBJECTIVE / SCAN BAR
+   ============================================================ */
+.objective-card {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+.scan-bar {
+    position: relative;
+    height: 9px;
+    margin-top: 0.6rem;
+    background: rgba(255, 42, 42, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.scan-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scanSweep 1.9s linear infinite;
+}
+@keyframes scanSweep {
+    from { left: -40%; }
+    to { left: 105%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scan-bar::after { animation: none; left: 0; width: 60%; }
+    .ticker-track { animation: none; }
+}
+
+/* ============================================================
+   COMMAND PALETTE (Ctrl+K)
+   ============================================================ */
+.cmdk-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 350;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 12vh 1rem 0;
+}
+.cmdk-overlay.open { display: block; }
+.cmdk-panel {
+    max-width: 560px;
+    margin: 0 auto;
+    background: rgba(10, 10, 13, 0.98);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 42, 42, 0.12);
+    overflow: hidden;
+}
+.cmdk-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 42, 42, 0.18);
+}
+.cmdk-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    caret-color: var(--accent);
+}
+.cmdk-input:focus-visible { outline: none; }
+.cmdk-kbd {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: #6b7280;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 0.15rem 0.4rem;
+}
+.cmdk-list { max-height: 46vh; overflow-y: auto; padding: 0.4rem; }
+.cmdk-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    color: #d1d5db;
+    font-size: 0.87rem;
+    border: 1px solid transparent;
+}
+.cmdk-item i { width: 18px; text-align: center; color: var(--accent); font-size: 0.85rem; }
+.cmdk-item.sel { background: var(--accent-soft); border-color: var(--border); color: #fff; }
+.cmdk-label { flex: 1; }
+.cmdk-hint { font-family: var(--mono); font-size: 0.68rem; color: #6b7280; }
+.cmdk-empty { padding: 1rem; text-align: center; color: #6b7280; font-family: var(--mono); font-size: 0.8rem; }
+
+.cmdk-fab {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #9ca3af;
+    background: rgba(10, 10, 13, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cmdk-fab:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(255, 42, 42, 0.3);
+}
+.cmdk-fab i { font-size: 0.65rem; }
+@media (max-width: 640px) { .cmdk-fab { display: none; } }
+
+/* ============================================================
+   HIRE CTA PANEL
+   ============================================================ */
+.hire-panel {
+    position: relative;
+    border: 1px solid var(--border-strong);
+    background:
+        radial-gradient(ellipse at top left, rgba(255, 42, 42, 0.14), transparent 55%),
+        rgba(10, 8, 8, 0.9);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    overflow: hidden;
+}
+.hire-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(255,42,42,0.03) 0 2px, transparent 2px 14px);
+    pointer-events: none;
+}
+.hire-cmd { font-family: var(--mono); font-size: 0.8rem; color: #4ade80; }
+.hire-meta { font-family: var(--mono); font-size: 0.72rem; color: #6b7280; }
+
+/* ============================================================
+   ROOT TOAST (konami)
+   ============================================================ */
+.root-toast {
+    position: fixed;
+    bottom: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 380;
+    background: rgba(8, 8, 11, 0.97);
+    border: 1px solid #4ade80;
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: #d1d5db;
+    box-shadow: 0 0 30px rgba(74, 222, 128, 0.25);
+    max-width: 92vw;
+    animation: bootIn 0.2s ease;
+}
+body.root-flash::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 370;
+    background: rgba(255, 42, 42, 0.12);
+    animation: rootFlash 0.9s ease forwards;
+    pointer-events: none;
+}
+@keyframes rootFlash { from { opacity: 1; } to { opacity: 0; } }
+
+/* ============================================================
    PRINT-ONLY HEADER (hidden on screen)
    ============================================================ */
 .print-only { display: none; }
@@ -503,6 +960,25 @@ nav, header, main, footer { position: relative; z-index: 2; }
    ============================================================ */
 @media print {
     @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+
+    /* Hide the interactive cyber layer on paper */
+    #matrix-canvas,
+    .scroll-progress,
+    #boot-screen,
+    .intel-ticker,
+    #terminal-section,
+    #hire,
+    .cmdk-overlay,
+    .cmdk-fab,
+    .root-toast,
+    #cmdk-nav-btn,
+    .hero-shell,
+    .term-bar,
+    .hero-chips { display: none !important; }
+
+    /* Section headers: hide the shell command, show the clean label */
+    .sec-user, .sec-sep, .sec-cmd, .sec-caret { display: none !important; }
+    span.sec-print { display: inline !important; color: #050507 !important; font-family: 'Lexend', sans-serif; font-weight: 700; }
 
     body::before,
     #tsparticles,
