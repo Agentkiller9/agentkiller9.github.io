@@ -229,6 +229,8 @@ function renderProjectCard(project, titleClass = 'text-2xl') {
     let linksHtml = '';
     if (project.url) {
         linksHtml += `<a href="${project.url}" target="_blank" rel="noopener" class="text-accent hover:text-white transition duration-300 font-medium"><i class="fab fa-github mr-1"></i>View on GitHub <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i></a>`;
+    } else if (project.private) {
+        linksHtml += `<a href="contact.html" class="project-private-link font-medium"><i class="fas fa-lock mr-2"></i>Private repo — walkthrough on request</a>`;
     }
     if (project.tutorialUrl) {
         linksHtml += `<a href="${project.tutorialUrl}" target="_blank" rel="noopener" class="text-accent hover:text-white transition duration-300 font-medium ml-4"><i class="fas fa-play mr-1"></i>Tutorial <i class="fas fa-arrow-up-right-from-square ml-1 text-xs"></i></a>`;
@@ -237,8 +239,11 @@ function renderProjectCard(project, titleClass = 'text-2xl') {
     const featuredBadge = project.featured
         ? '<span class="featured-badge"><i class="fas fa-star mr-1"></i>Featured</span>'
         : '';
+    const statusVariant = project.status
+        ? ' status-' + project.status.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        : '';
     const statusBadge = project.status
-        ? `<span class="status-badge">${project.status}</span>`
+        ? `<span class="status-badge${statusVariant}">${project.status}</span>`
         : '';
 
     const card = document.createElement('div');

@@ -1,11 +1,18 @@
 [
     {
         "title": "Jinsoku — Self-hosted DFIR Workbench",
-        "description": "Final-year project: full-stack DFIR platform wrapping Hayabusa and Takajo with 11 investigation tabs. Features MITRE ATT&CK matrix, IOC enrichment (VirusTotal / AbuseIPDB / GeoIP), Sysmon process tree, PDF and HTML reporting, and JWT-based RBAC. CI covers 125 pytest tests, mypy, ruff, ESLint, and a Docker build.",
-        "tags": ["FastAPI", "React 18", "TypeScript", "PostgreSQL", "Docker", "DFIR", "MITRE ATT&CK", "v5.0.0"],
+        "description": "Final-year project: full-stack DFIR platform wrapping Hayabusa and Takajo with 12 investigation tabs across case, analysis and deep-dive views. Features a MITRE ATT&CK matrix, IOC enrichment (VirusTotal / AbuseIPDB / GeoIP), Sysmon process tree, virtualised CSV tables, PDF and HTML reporting, and JWT-based RBAC with a tamper-evident audit log. CI covers 125 pytest tests, mypy, ruff, ESLint, and a Docker build.",
+        "tags": ["FastAPI", "React 18", "TypeScript", "PostgreSQL", "Docker", "DFIR", "MITRE ATT&CK", "v5.1.0"],
         "status": "Production Ready",
         "featured": true,
         "url": "https://github.com/Agentkiller9/Jinsoku"
+    },
+    {
+        "title": "edo — CTF Infrastructure Orchestrator",
+        "description": "Single-operator CLI that ties WireGuard and Docker together to run a Capture-the-Flag event. Auto-allocates a VPN peer per participant, runs each challenge in a container on a static IP over a routed Docker bridge, and enforces the firewall policy that matters: players cannot reach each other, and challenge containers cannot reach the internet — but may still connect back into the VPN subnet so reverse shells work. All state is tracked in SQLite so nothing is lost across restarts.",
+        "tags": ["Python", "WireGuard", "Docker", "iptables", "Network Isolation", "Linux", "SQLite"],
+        "featured": true,
+        "url": "https://github.com/Agentkiller9/edo"
     },
     {
         "title": "AD-Playground — Vulnerable Active Directory Lab",
@@ -15,11 +22,36 @@
         "url": "https://github.com/Agentkiller9/AD-Playground"
     },
     {
+        "title": "edo-plugin — CTFd Isolation & Scoring Plugin",
+        "description": "CTFd plugin giving every team its own Docker network, subnet and containers, reachable only through that team's WireGuard peer — isolation enforced server-side by iptables, not by trusting the client's AllowedIPs. Architected so the CTFd worker never runs as root: it talks to a root daemon over a Unix socket using length-framed JSON, with the caller authenticated via SO_PEERCRED. Adds multi-flag challenges with weighted partial credit, per-team rate limiting, container TTL with a reconciliation worker that heals drift when containers die out-of-band, and an admin kill switch.",
+        "tags": ["Python", "CTFd", "Docker", "WireGuard", "Privilege Separation", "Multi-tenancy"],
+        "url": "https://github.com/Agentkiller9/edo-plugin"
+    },
+    {
+        "title": "ThreatVEX — Threat Intelligence & Vulnerability Management",
+        "description": "Vulnerability management platform that replaces CVSS-only ranking with a CVSS + EPSS + CISA KEV triad, weighted by asset criticality and exposure, to derive a deterministic SLA per finding — so a KEV-listed CVE on a public-facing asset outranks a theoretical critical on an isolated one. Ingests CycloneDX and SPDX SBOMs normalised to PURLs, then correlates them against live feeds with cross-ecosystem version-range evaluation (semver, PEP 440, Maven, RPM EVR, Debian). Suppression is never silent: closing a finding needs a VEX statement, a compensating control, an expiry and a second approver, all recorded in a hash-chained audit log. Multi-tenant with database-enforced row-level security.",
+        "tags": ["FastAPI", "PostgreSQL", "React 19", "SBOM", "VEX", "EPSS", "CISA KEV", "Row-Level Security"],
+        "status": "In Development",
+        "private": true
+    },
+    {
+        "title": "Boot-to-Root CTF Challenge Bank",
+        "description": "Boot-to-root boxes authored for CyberNexus training events, each self-contained in Docker with a documented privilege-escalation chain. Grimoire chains Jinja2 SSTI into an SSH key drop, then CVE-2025-32462 sudo host bypass and __pycache__ poisoning; One For All runs .phtml upload to SQLite dump to credential cracking to cap_setuid abuse. Designed so enumeration always beats guessing — every intended step carries a signposted breadcrumb, root is never directly loginable, and deliberately vulnerable CVE versions are compiled from source rather than pinned via apt.",
+        "tags": ["Docker", "CTF Design", "Privilege Escalation", "SSTI", "Linux Capabilities", "Red Team"],
+        "status": "Private Repo",
+        "private": true
+    },
+    {
         "title": "Chainsaw Automator — Threat Hunting CLI",
         "description": "Python tool automating WithSecure's Chainsaw for bulk Windows Event Log analysis. Performs multi-EventID searches, logon-type mapping and statistical summaries, then writes structured CSV and TXT forensic reports for analyst review.",
         "tags": ["Python", "Threat Hunting", "DFIR", "Windows Event Logs"],
-        "featured": true,
         "url": "https://github.com/Agentkiller9/Chainsaw-Automator"
+    },
+    {
+        "title": "APSearch — Campus Intelligence TUI",
+        "description": "Terminal tool that turns APU's public timetable API and Student Affairs iCalendar feed into live campus visibility: which lecturers are teaching and where, which venues are free and for how long, and keyword search across every active session. Includes a regex cleaning engine that resolves room shorthand (\"tl4\" to \"Tech Lab 4-03\") and a hand-built ANSI TUI.",
+        "tags": ["Python", "TUI", "API Integration", "iCalendar", "Automation"],
+        "url": "https://github.com/Agentkiller9/APSearch"
     },
     {
         "title": "Rocky Linux OS Hardening & Penetration Testing",

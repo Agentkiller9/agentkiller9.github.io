@@ -220,6 +220,34 @@ body::before {
     border-radius: 3px;
     letter-spacing: 0.03em;
 }
+/* Amber for work still in flight */
+.status-badge.status-in-development {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+    border-color: rgba(251, 191, 36, 0.4);
+}
+/* Neutral for repos that stay closed */
+.status-badge.status-private-repo {
+    color: #9ca3af;
+    background: rgba(156, 163, 175, 0.1);
+    border-color: rgba(156, 163, 175, 0.35);
+}
+
+/* Footer link on cards with no public repo to link to */
+.project-private-link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-bottom: 1px dashed rgba(156, 163, 175, 0.4);
+    padding-bottom: 1px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+.project-private-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
 
 /* ============================================================
    TIMELINE (Experience)
@@ -1126,6 +1154,13 @@ body.root-flash::after {
     /* Links: print URL after for context (only external) */
     a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #777; }
     a[href^="mailto:"]::after { content: ""; }
+
+    /* Private-repo note stays legible on white */
+    .project-private-link {
+        color: #555 !important;
+        border-bottom: none !important;
+        font-size: 8pt !important;
+    }
 
     /* Remove forced opacity on dynamic elements */
     #subtitle, #hero-p { opacity: 1 !important; }

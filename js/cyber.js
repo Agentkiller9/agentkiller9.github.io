@@ -182,13 +182,14 @@
             ['ALRT', 'Active cloud-server breach detected & escalated during SecOps internship'],
             ['CERT', 'ICCA — INE Certified Cloud Associate · verified'],
             ['LOAD', 'HTB CPTS — certification in progress · 2026'],
-            ['RLSE', 'Jinsoku v5.0.0 — self-hosted DFIR workbench · production ready'],
+            ['RLSE', 'Jinsoku v5.1.0 — self-hosted DFIR workbench · production ready'],
             ['LAB',  'AD-Playground — 31 Active Directory attack labs · 7 chained scenarios'],
+            ['INFR', 'edo — WireGuard + Docker CTF range with per-team network isolation'],
             ['OPS',  'Head of SecOps Functional Unit @ APU — leading internal pentests'],
             ['CTF',  'Challenge author & board director @ CyberNexus · cynx.fun'],
             ['STAT', 'Available for graduate roles from Aug 2026 · Malaysia & Saudi Arabia']
         ];
-        const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
+        const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', INFR: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
         const html = ITEMS.map(([k, t]) =>
             `<span class="tk-item"><span class="tk-label ${KIND[k]}">[${k}]</span>${t}</span>`
         ).join('');
@@ -292,9 +293,11 @@
             },
             projects() {
                 block([
-                    `<span class="t-red">Jinsoku v5.0.0</span> — self-hosted DFIR workbench (FastAPI + React) ${link('https://github.com/Agentkiller9/Jinsoku', '[repo]')}`,
+                    `<span class="t-red">Jinsoku v5.1.0</span> — self-hosted DFIR workbench (FastAPI + React) ${link('https://github.com/Agentkiller9/Jinsoku', '[repo]')}`,
+                    `<span class="t-red">edo</span> — CTF range orchestrator · WireGuard + Docker isolation ${link('https://github.com/Agentkiller9/edo', '[repo]')}`,
+                    `<span class="t-red">edo-plugin</span> — CTFd per-team containers · root daemon split ${link('https://github.com/Agentkiller9/edo-plugin', '[repo]')}`,
                     `<span class="t-red">AD-Playground</span> — vulnerable AD lab · 31 technique labs ${link('https://github.com/Agentkiller9/AD-Playground', '[repo]')}`,
-                    `<span class="t-red">Chainsaw Automator</span> — bulk Windows event-log threat hunting ${link('https://github.com/Agentkiller9/Chainsaw-Automator', '[repo]')}`,
+                    `<span class="t-red">ThreatVEX</span> — SBOM → CVSS/EPSS/KEV triage pipeline <span class="t-dim">[private]</span>`,
                     `<span class="t-dim">full list → ${link('projects.html', 'projects.html')}</span>`
                 ]);
             },
@@ -305,9 +308,10 @@
                     '<span class="t-white">PORT      STATE  SERVICE        VERSION</span>',
                     '<span class="t-ok">22/tcp    open</span>   ssh            hardened · key-only auth',
                     '<span class="t-ok">80/tcp    open</span>   http           portfolio v2.0 (you are here)',
-                    '<span class="t-ok">443/tcp   open</span>   https          Jinsoku DFIR workbench v5.0.0',
+                    '<span class="t-ok">443/tcp   open</span>   https          Jinsoku DFIR workbench v5.1.0',
                     '<span class="t-ok">445/tcp   open</span>   microsoft-ds   AD-Playground — intentionally vulnerable ;)',
                     '<span class="t-ok">1337/tcp  open</span>   elite          CTF challenge factory (cynx.fun)',
+                    '<span class="t-ok">51820/udp open</span>   wireguard      edo — CTF range · per-team isolation enforced',
                     '<span class="t-ok">5601/tcp  open</span>   kibana         home SOC — Elastic SIEM lab',
                     '<span class="t-dim">Nmap done: 1 host up — all services patched, all monitored.</span>'
                 ], 'term-pre');
