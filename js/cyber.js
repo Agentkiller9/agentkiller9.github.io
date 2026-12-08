@@ -22,7 +22,7 @@
     const P = {
         name: 'Mugtaba Shaikeldin',
         title: 'Cybersecurity Specialist · Penetration Tester · DFIR Practitioner',
-        email: 'mugtaba.shaikeldin@outlook.com',
+        email: 'mujtabaeisa9@gmail.com',
         github: 'https://github.com/Agentkiller9',
         linkedin: 'https://www.linkedin.com/in/mugtaba-shaikeldin/',
         htb: 'https://app.hackthebox.com/public/users/2433757',
@@ -189,7 +189,7 @@
             ['OPS',  'Security Engineer @ Aswant Solution — Kaspersky / KUMA / XDR · MS Defender E5'],
             ['OPS',  'Former Head of SecOps Functional Unit @ APU — led internal pentests'],
             ['CTF',  'Challenge author & board director @ CyberNexus · cynx.fun'],
-            ['STAT', 'Open to opportunities · Malaysia & Saudi Arabia']
+            ['STAT', 'Open to remote roles worldwide · onsite in Saudi Arabia']
         ];
         const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', INFR: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
         const html = ITEMS.map(([k, t]) =>
@@ -361,7 +361,7 @@
                         '<span class="t-dim">[sudo] password for visitor: **********</span>',
                         '<span class="t-ok">Access granted. Executing recruitment protocol...</span>',
                         '  → availability : <span class="t-white">open to opportunities</span>',
-                        '  → regions      : <span class="t-white">Malaysia · Saudi Arabia</span>',
+                        '  → regions      : <span class="t-white">remote (worldwide) · onsite (Saudi Arabia)</span>',
                         '  → roles        : <span class="t-white">Pentest / Red Team · SOC / DFIR</span>',
                         `  → channel      : ${link('mailto:' + P.email + '?subject=Recruitment%20protocol%20initiated', P.email)}`,
                         '<span class="t-ok">Protocol armed. Your move.</span>'
