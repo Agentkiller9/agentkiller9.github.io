@@ -186,9 +186,10 @@
             ['RLSE', 'Jinsoku v5.1.0 — self-hosted DFIR workbench · production ready'],
             ['LAB',  'AD-Playground — 31 Active Directory attack labs · 7 chained scenarios'],
             ['INFR', 'edo — WireGuard + Docker CTF range with per-team network isolation'],
-            ['OPS',  'Head of SecOps Functional Unit @ APU — leading internal pentests'],
+            ['OPS',  'Security Engineer @ Aswant Solution — Kaspersky / KUMA / XDR · MS Defender E5'],
+            ['OPS',  'Former Head of SecOps Functional Unit @ APU — led internal pentests'],
             ['CTF',  'Challenge author & board director @ CyberNexus · cynx.fun'],
-            ['STAT', 'Available for graduate roles from Aug 2026 · Malaysia & Saudi Arabia']
+            ['STAT', 'Open to opportunities · Malaysia & Saudi Arabia']
         ];
         const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', INFR: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
         const html = ITEMS.map(([k, t]) =>
@@ -260,8 +261,9 @@
             whoami() {
                 block([
                     `<span class="t-white">${P.name}</span> — ${P.title}`,
-                    'Final-year BSc (Hons) Cybersecurity @ APU/DMU · Head of SecOps Functional Unit',
-                    'Splits time between breaking into Active Directory and hunting threats in event logs.'
+                    'Security Engineer @ Aswant Solution · Final-year BSc (Hons) Cybersecurity @ APU/DMU',
+                    'Former Head of the SecOps Functional Unit @ APU.',
+                    'Deploys and defends enterprise security stacks by day; breaks into Active Directory by night.'
                 ]);
             },
             id() {
@@ -278,7 +280,8 @@
             },
             experience() {
                 block([
-                    '<span class="t-red">Feb 2026 – now</span>   Head of SecOps Functional Unit @ APU — leading internal pentests (web + AD)',
+                    '<span class="t-red">Sep 2026 – now</span>  Security Engineer @ Aswant Solution — Kaspersky · KATA · KUMA · XDR · MS Defender E5',
+                    '<span class="t-red">Feb – Aug 2026</span>  Head of SecOps Functional Unit @ APU — led internal pentests (web + AD)',
                     '<span class="t-red">Jun – Oct 2025</span>  Security Operations Intern @ APU — Domain Admin on prod AD · caught a live cloud breach',
                     '<span class="t-red">Dec 2024 – now</span>  Technical Assistant @ APU — 100+ workstations · AD/DNS workshop author',
                     '<span class="t-red">Ongoing</span>         Board Director &amp; CTF author @ CyberNexus (cynx.fun)'
@@ -356,7 +359,7 @@
                     block([
                         '<span class="t-dim">[sudo] password for visitor: **********</span>',
                         '<span class="t-ok">Access granted. Executing recruitment protocol...</span>',
-                        '  → availability : <span class="t-white">Aug 2026</span> (graduate roles)',
+                        '  → availability : <span class="t-white">open to opportunities</span>',
                         '  → regions      : <span class="t-white">Malaysia · Saudi Arabia</span>',
                         '  → roles        : <span class="t-white">Pentest / Red Team · SOC / DFIR</span>',
                         `  → channel      : ${link('mailto:' + P.email + '?subject=Recruitment%20protocol%20initiated', P.email)}`,

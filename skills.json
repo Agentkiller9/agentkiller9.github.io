@@ -11,6 +11,17 @@
         ]
     },
     {
+        "category": "Enterprise Security Solutions",
+        "icon": "fa-solid fa-shield-halved",
+        "skills": [
+            "Kaspersky KUMA (SIEM)",
+            "Kaspersky KATA",
+            "Kaspersky XDR",
+            "Microsoft Defender E5",
+            "Incident Response"
+        ]
+    },
+    {
         "category": "DFIR & Threat Hunting",
         "icon": "fa-solid fa-magnifying-glass-chart",
         "skills": [

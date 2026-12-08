@@ -254,15 +254,21 @@ body::before {
    ============================================================ */
 .timeline {
     position: relative;
-    padding-left: 2rem;
+    /* Rail geometry lives here so the rail and the dots derive from one source
+       and cannot drift out of alignment. */
+    --tl-pad: 2rem;      /* inset of the cards from the timeline edge */
+    --tl-rail-x: 0.5rem; /* rail's left offset from the timeline edge */
+    --tl-rail-w: 2px;
+    --tl-dot: 14px;
+    padding-left: var(--tl-pad);
 }
 .timeline::before {
     content: '';
     position: absolute;
-    left: 0.5rem;
+    left: var(--tl-rail-x);
     top: 0.5rem;
     bottom: 0.5rem;
-    width: 2px;
+    width: var(--tl-rail-w);
     background: linear-gradient(to bottom, var(--accent), rgba(255, 42, 42, 0.2));
 }
 .timeline-item {
@@ -272,10 +278,11 @@ body::before {
 .timeline-item:last-child { padding-bottom: 0; }
 .timeline-dot {
     position: absolute;
-    left: -1.625rem;
+    /* Centre on the rail: rail centre, back off half a dot, then undo the card inset. */
+    left: calc(var(--tl-rail-x) + (var(--tl-rail-w) / 2) - (var(--tl-dot) / 2) - var(--tl-pad));
     top: 0.45rem;
-    width: 14px;
-    height: 14px;
+    width: var(--tl-dot);
+    height: var(--tl-dot);
     background: var(--accent);
     border: 3px solid var(--bg);
     border-radius: 50%;
@@ -1145,16 +1152,18 @@ body.root-flash::after {
         color: #444 !important;
     }
 
-    /* Timeline */
-    .timeline { padding-left: 8pt !important; }
-    .timeline::before { background: #b91c1c !important; width: 1pt !important; }
+    /* Timeline — override the rail variables only; the dot re-centres itself */
+    .timeline {
+        --tl-pad: 8pt;
+        --tl-rail-x: 4pt;
+        --tl-rail-w: 1pt;
+        --tl-dot: 6pt;
+    }
+    .timeline::before { background: #b91c1c !important; }
     .timeline-dot {
         background: #b91c1c !important;
         box-shadow: none !important;
         animation: none !important;
-        left: -10pt !important;
-        width: 6pt !important;
-        height: 6pt !important;
         border: none !important;
     }
 
