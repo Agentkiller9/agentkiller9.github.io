@@ -425,7 +425,7 @@ body::before {
     cursor: not-allowed;
 }
 
-/* Solid red CTA button (used for Download CV) */
+/* Solid red CTA button (primary call to action) */
 .btn-solid {
     background-color: var(--accent);
     color: #ffffff;
@@ -443,28 +443,6 @@ body::before {
     color: #666;
     cursor: not-allowed;
     box-shadow: none;
-}
-
-/* CV modal region/role toggle buttons */
-.cv-option-btn {
-    background-color: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-    color: #d1d5db;
-    font-size: 0.875rem;
-    font-weight: 500;
-    padding: 0.65rem 1rem;
-    border-radius: 0.5rem;
-    text-align: center;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.cv-option-btn:hover {
-    border-color: var(--border-strong);
-    color: #fff;
-}
-.cv-option-btn.selected {
-    background-color: var(--accent-soft);
-    border-color: var(--accent);
-    color: #fff;
 }
 
 /* Focus rings for accessibility */
@@ -1069,7 +1047,6 @@ body.root-flash::after {
     footer,
     #to-top-button,
     #mobile-menu,
-    #download-cv,
     #connect-buttons,
     .header-animated-gradient,
     .terminal-prompt,

@@ -189,7 +189,7 @@
             ['OPS',  'Security Engineer @ Aswant Solution — Kaspersky / KUMA / XDR · MS Defender E5'],
             ['OPS',  'Former Head of SecOps Functional Unit @ APU — led internal pentests'],
             ['CTF',  'Authored 10+ boot-to-root CTF challenges @ CyberNexus · cynx.fun'],
-            ['STAT', 'Open to remote roles worldwide · onsite in Saudi Arabia']
+            ['STAT', 'Open to remote roles worldwide · onsite in Saudi Arabia · relocation with sponsorship']
         ];
         const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', INFR: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
         const html = ITEMS.map(([k, t]) =>
@@ -250,7 +250,6 @@
                     '  <span class="t-red">projects</span>     featured builds',
                     '  <span class="t-red">nmap</span>         scan mugtaba.sec',
                     '  <span class="t-red">contact</span>      open a channel',
-                    '  <span class="t-red">cv</span>           download the CV (region/role picker)',
                     '  <span class="t-red">social</span>       GitHub · LinkedIn · HTB',
                     '  <span class="t-red">ls</span> / <span class="t-red">cat</span>     poke around the filesystem',
                     '  <span class="t-red">banner</span>       reprint the banner',
@@ -336,11 +335,6 @@
                     `htb      → ${link(P.htb, 'hackthebox profile')}`
                 ]);
             },
-            cv() {
-                const btn = document.getElementById('download-cv');
-                if (btn) { println('Opening CV selector — pick a region and role.', 't-ok'); btn.click(); }
-                else location.href = 'index.html#hire';
-            },
             ls() {
                 println('about.md   skills/   experience.log   certs/   projects/   blog/   <span class="t-red">flag.txt</span>   hire_me.sh');
             },
@@ -361,7 +355,7 @@
                         '<span class="t-dim">[sudo] password for visitor: **********</span>',
                         '<span class="t-ok">Access granted. Executing recruitment protocol...</span>',
                         '  → availability : <span class="t-white">open to opportunities</span>',
-                        '  → regions      : <span class="t-white">remote (worldwide) · onsite (Saudi Arabia)</span>',
+                        '  → regions      : <span class="t-white">remote (worldwide) · onsite (Saudi Arabia) · relocation w/ sponsorship</span>',
                         '  → roles        : <span class="t-white">Pentest / Red Team · SOC / DFIR</span>',
                         `  → channel      : ${link('mailto:' + P.email + '?subject=Recruitment%20protocol%20initiated', P.email)}`,
                         '<span class="t-ok">Protocol armed. Your move.</span>'
@@ -376,12 +370,11 @@
             },
             banner() { printBanner(); },
             clear() { out.innerHTML = ''; },
-            exit() { println('There is no escape. Type <span class="t-red">cv</span> instead.', 't-dim'); },
+            exit() { println('There is no escape. Type <span class="t-red">contact</span> instead.', 't-dim'); },
             htb() { println(`hackthebox → ${link(P.htb, 'app.hackthebox.com/public/users/2433757')}`); }
         };
         /* aliases */
         CMDS.exp = CMDS.history = CMDS.experience;
-        CMDS.resume = CMDS.cv;
         CMDS.arsenal = CMDS.skills;
         CMDS.certifications = CMDS.certs;
         CMDS.email = CMDS.contact;
@@ -428,10 +421,6 @@
     function commandPalette() {
         const anchor = id => IS_INDEX ? '#' + id : PREFIX + '#' + id;
         const ITEMS = [
-            { icon: 'fa-file-arrow-down', label: 'Download CV', hint: 'region / role picker', act() {
-                const btn = document.getElementById('download-cv');
-                if (btn) btn.click(); else location.href = PREFIX + '#hire';
-            } },
             { icon: 'fa-envelope', label: 'Email Mugtaba', hint: P.email, act: () => location.href = 'mailto:' + P.email },
             { icon: 'fa-terminal', label: 'Interactive terminal', hint: 'try sudo hire-me', act: () => location.href = anchor('terminal-section') },
             { icon: 'fa-user-secret', label: 'About', hint: 'section', act: () => location.href = anchor('about') },
