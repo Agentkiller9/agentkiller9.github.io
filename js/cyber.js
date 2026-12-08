@@ -188,7 +188,7 @@
             ['INFR', 'edo — WireGuard + Docker CTF range with per-team network isolation'],
             ['OPS',  'Security Engineer @ Aswant Solution — Kaspersky / KUMA / XDR · MS Defender E5'],
             ['OPS',  'Former Head of SecOps Functional Unit @ APU — led internal pentests'],
-            ['CTF',  'Challenge author & board director @ CyberNexus · cynx.fun'],
+            ['CTF',  'Authored 10+ boot-to-root CTF challenges @ CyberNexus · cynx.fun'],
             ['STAT', 'Open to remote roles worldwide · onsite in Saudi Arabia']
         ];
         const KIND = { CRIT: 'tk-crit', ALRT: 'tk-crit', CERT: 'tk-ok', RLSE: 'tk-ok', LOAD: 'tk-load', LAB: 'tk-info', INFR: 'tk-info', OPS: 'tk-info', CTF: 'tk-info', STAT: 'tk-ok' };
@@ -285,7 +285,7 @@
                     '<span class="t-red t-date">Oct 2025 – Feb 2026</span>SecOps Functional Unit Member @ APU — red-team engagements · blue-team detections',
                     '<span class="t-red t-date">Jun – Oct 2025</span>Security Operations Intern @ APU — Domain Admin on prod AD · caught a live cloud breach',
                     '<span class="t-red t-date">Dec 2024 – Aug 2026</span>Technical Assistant @ APU — 100+ workstations · AD/DNS workshop author',
-                    '<span class="t-red t-date">Ongoing</span>Board Director &amp; CTF author @ CyberNexus (cynx.fun)'
+                    '<span class="t-red t-date">Aug 2025 – Aug 2026</span>Board Director &amp; CTF author @ CyberNexus (cynx.fun)'
                 ]);
             },
             certs() {
