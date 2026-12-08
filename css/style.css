@@ -325,6 +325,23 @@ body::before {
     background: rgba(250, 204, 21, 0.1);
     border: 1px solid rgba(250, 204, 21, 0.4);
 }
+/* Credential ID — verifiable at the issuer */
+.cert-id {
+    margin-top: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+}
+/* Secondary credential link (PDF) under the primary verify link */
+.cert-alt-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+}
+.cert-alt-link:hover { color: var(--accent); }
 
 /* ============================================================
    IFRAME (THM badge)

@@ -181,6 +181,7 @@
             ['CERT', 'eJPTv2 — INE Security · verified'],
             ['ALRT', 'Active cloud-server breach detected & escalated during SecOps internship'],
             ['CERT', 'ICCA — INE Certified Cloud Associate · verified'],
+            ['CERT', 'HTB CJCA — Certified Junior Cybersecurity Associate · Dec 2026'],
             ['LOAD', 'HTB CPTS — certification in progress · 2026'],
             ['RLSE', 'Jinsoku v5.1.0 — self-hosted DFIR workbench · production ready'],
             ['LAB',  'AD-Playground — 31 Active Directory attack labs · 7 chained scenarios'],
@@ -287,8 +288,8 @@
                 block([
                     '<span class="t-ok">[ACTIVE]</span>      eJPTv2 — INE Security',
                     '<span class="t-ok">[ACTIVE]</span>      ICCA — INE Certified Cloud Associate',
-                    '<span class="t-load">[IN PROGRESS]</span> HTB CPTS — Certified Penetration Testing Specialist · 2026',
-                    '<span class="t-load">[IN PROGRESS]</span> HTB CJCA — Certified Junior Cybersecurity Associate · 2026'
+                    '<span class="t-ok">[ACTIVE]</span>      HTB CJCA — Certified Junior Cybersecurity Associate · Dec 2026',
+                    '<span class="t-load">[IN PROGRESS]</span> HTB CPTS — Certified Penetration Testing Specialist · 2026'
                 ]);
             },
             projects() {
