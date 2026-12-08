@@ -280,11 +280,12 @@
             },
             experience() {
                 block([
-                    '<span class="t-red">Sep 2026 – now</span>  Security Engineer @ Aswant Solution — Kaspersky · KATA · KUMA · XDR · MS Defender E5',
-                    '<span class="t-red">Feb – Aug 2026</span>  Head of SecOps Functional Unit @ APU — led internal pentests (web + AD)',
-                    '<span class="t-red">Jun – Oct 2025</span>  Security Operations Intern @ APU — Domain Admin on prod AD · caught a live cloud breach',
-                    '<span class="t-red">Dec 2024 – now</span>  Technical Assistant @ APU — 100+ workstations · AD/DNS workshop author',
-                    '<span class="t-red">Ongoing</span>         Board Director &amp; CTF author @ CyberNexus (cynx.fun)'
+                    '<span class="t-red t-date">Sep 2026 – now</span>Security Engineer @ Aswant Solution — Kaspersky · KATA · KUMA · XDR · MS Defender E5',
+                    '<span class="t-red t-date">Feb – Aug 2026</span>Head of SecOps Functional Unit @ APU — led internal pentests (web + AD)',
+                    '<span class="t-red t-date">Oct 2025 – Feb 2026</span>SecOps Functional Unit Member @ APU — red-team engagements · blue-team detections',
+                    '<span class="t-red t-date">Jun – Oct 2025</span>Security Operations Intern @ APU — Domain Admin on prod AD · caught a live cloud breach',
+                    '<span class="t-red t-date">Dec 2024 – Aug 2026</span>Technical Assistant @ APU — 100+ workstations · AD/DNS workshop author',
+                    '<span class="t-red t-date">Ongoing</span>Board Director &amp; CTF author @ CyberNexus (cynx.fun)'
                 ]);
             },
             certs() {
