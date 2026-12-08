@@ -261,7 +261,7 @@
             whoami() {
                 block([
                     `<span class="t-white">${P.name}</span> — ${P.title}`,
-                    'Security Engineer @ Aswant Solution · Final-year BSc (Hons) Cybersecurity @ APU/DMU',
+                    'Security Engineer @ Aswant Solution · BSc (Hons) Cybersecurity, APU/DMU (2026)',
                     'Former Head of the SecOps Functional Unit @ APU.',
                     'Deploys and defends enterprise security stacks by day; breaks into Active Directory by night.'
                 ]);
